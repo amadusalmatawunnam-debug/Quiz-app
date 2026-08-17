@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizora | Online Quiz Platform</title>
+<link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+<header class="site-header">
+  <a class="logo" href="#home">Quiz<span>ora</span></a>
+
+  <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">☰</button>
+
+  <nav id="mainNav" class="main-nav">
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#about">About</a>
+    <button id="themeToggle" class="theme-button" aria-label="Toggle theme">☾</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div>
+      <p class="eyebrow">LEARN · PRACTICE · IMPROVE</p>
+      <h1>Turn knowledge into confidence.</h1>
+      <p class="hero-text">
+        Quizora is a modern educational quiz platform for testing your knowledge,
+        tracking your progress, and learning something new every day.
+      </p>
+
+      <div class="hero-actions">
+        <button class="button primary" data-go="categories">Start Quiz</button>
+        <button class="button secondary" data-go="categories">Explore Categories</button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-icon">✦</div>
+      <h2>Ready to challenge yourself?</h2>
+      <p>Choose a topic, select a difficulty, and start learning.</p>
+
+      <div class="hero-stats">
+        <span><strong id="questionCount">0</strong><small>Questions</small></span>
+        <span><strong id="categoryCount">0</strong><small>Categories</small></span>
+        <span><strong>∞</strong><small>Possibilities</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">EXPLORE</p>
+        <h2>Quiz categories</h2>
+      </div>
+    </div>
+
+    <div class="filters">
+      <label>
+        Search categories
+        <input id="categorySearch" type="search" placeholder="Search by name">
+      </label>
+
+      <label>
+        Difficulty
+        <select id="difficultyFilter">
+          <option value="">All difficulties</option>
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="categoryList" class="category-grid"></div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div id="setupPanel" class="setup-card">
+      <p class="eyebrow">QUIZ SETUP</p>
+      <h2>Customize your quiz</h2>
+
+      <form id="quizSetupForm">
+        <label>
+          Category
+          <select id="setupCategory"></select>
+        </label>
+
+        <label>
+          Difficulty
+          <select id="setupDifficulty">
+            <option value="">All difficulties</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+        </label>
+
+        <label>
+          Number of questions
+          <select id="setupAmount">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+            <option>30</option>
+          </select>
+        </label>
+
+        <button class="button primary" type="submit">Start Quiz</button>
+      </form>
+    </div>
+
+    <div id="quizPanel" class="quiz-card hidden">
+      <div class="quiz-top">
+        <span id="questionCounter"></span>
+        <span id="timer" class="timer">10:00</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <p id="quizCategory" class="eyebrow"></p>
+      <h2 id="questionText"></h2>
+      <div id="answerOptions" class="answer-options"></div>
+
+      <div class="quiz-actions">
+        <button id="previousButton" class="button secondary">Previous</button>
+        <button id="nextButton" class="button primary">Next</button>
+        <button id="submitButton" class="button danger hidden">Submit Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="section">
+    <div id="resultsContainer"></div>
+    <div id="reviewContainer" class="review-list"></div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="page-title">
+      <p class="eyebrow">YOUR PROGRESS</p>
+      <h2>Welcome, <span id="dashboardUser"></span>!</h2>
+    </div>
+
+    <div id="dashboardStats" class="stats-grid"></div>
+
+    <div class="panel">
+      <h2>Quiz history</h2>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="section">
+    <div class="page-title">
+      <p class="eyebrow">COMPETE AND IMPROVE</p>
+      <h2>Leaderboard</h2>
+    </div>
+
+    <div class="panel" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Score</th>
+            <th>Category</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="about-card">
+      <p class="eyebrow">ABOUT QUIZORA</p>
+      <h2>Learning should be active.</h2>
+      <p>
+        Quizora helps learners practice concepts through short, focused quizzes.
+        Questions are stored in a single JavaScript database, making it easy to
+        connect the application to Firebase, Supabase, Node.js, or another backend later.
+      </p>
+      <p>
+        Your username, theme preference, completed quizzes, and leaderboard scores
+        are saved locally in your browser.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="#home">Quiz<span>ora</span></a>
+    <p>Knowledge is a journey.</p>
+  </div>
+
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </div>
+
+  <div>◎ &nbsp; ◉ &nbsp; ◌</div>
+</footer>
+
+<script src="quiz.js"></script>
+</body>
+</html>
